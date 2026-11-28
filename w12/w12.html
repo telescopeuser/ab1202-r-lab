@@ -274,6 +274,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDEyLjMgwrcgMTAsMDAw
 <section id="r-12.4-compare-booking-limits-with-a-loop" class="level2">
 <h2 class="anchored" data-anchor-id="r-12.4-compare-booking-limits-with-a-loop">R 12.4 · Compare booking limits with a loop</h2>
 <p><em>On your own · about 10 minutes</em></p>
+<p><strong>Run it in class.</strong> Predict the result first; then your own output is the check. Your lecturer shows what it means.</p>
 <div>
 <div id="webr-7" class="exercise-cell">
 
@@ -289,20 +290,6 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDEyLjQgwrcgQ29tcGFy
 <script type="webr-8-contents">
 eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDEyLjQgwrcgQ29tcGFyZSBib29raW5nIGxpbWl0cyB3aXRoIGEgbG9vcFxuIyBSdW4gdGhlIGNhcmQgYWJvdmUgZmlyc3QuXG5wbG90KHJlc3VsdCRsaW1pdCwgcmVzdWx0JG1lYW4sIHR5cGUgPSBcImJcIiwgcGNoID0gMTksXG4gICAgIHhsYWIgPSBcIkJvb2tpbmdzIGFjY2VwdGVkXCIsXG4gICAgIHlsYWIgPSBcIkF2ZXJhZ2UgcmV2ZW51ZSBhIG5pZ2h0IChldXJvcylcIikifQ==
 </script>
-</div>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="You should see">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>You should see
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This is the only loop inside a loop in the course. The outer loop (<code>i</code>) takes one limit at a time; for each, the inner loop (<code>j</code>) plays R 12.3’s 10,000 nights and the three lines after it keep that limit’s results: 11 limits × 10,000 nights = 110,000 nights in all.</p>
-<p>Which limit has the highest average, and how often does it walk a guest? Is it the limit your team picked in the class game? The 170 row is not the same number as in R 12.3: by then the loop has used other random numbers. Both sit within about two standard errors (about €7 each) of the exact value, €9,999.37: that small gap is what the standard error measures.</p>
-</div>
 </div>
 </section>
 <section id="r-12.5-your-tier-1" class="level2">
@@ -321,7 +308,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoic2V0LnNlZWQoMTIpXG4jIHRo
 </script>
 </div>
 <div class="callout callout-style-default callout-tip no-icon callout-titled" title="Hint">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -330,7 +317,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoic2V0LnNlZWQoMTIpXG4jIHRo
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>copy R 12.3 and change 170 to 150.</p>
 </div>
@@ -342,7 +329,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoic2V0LnNlZWQoMTIpXG4jIHRo
 <p><strong>Your steps:</strong></p>
 <ol type="1">
 <li>Run R 12.4’s loop (<code>walk_cost</code> is 250).</li>
-<li>The limit with the best average: <code>which.max()</code> on <code>result$mean</code>.</li>
+<li>The limit with the best average: the row of <code>result</code> where <code>mean</code> equals <code>max(result$mean)</code>.</li>
 <li>The limit with the best 5th percentile: the same on <code>result$low5</code>.</li>
 <li>Set <code>walk_cost &lt;- 400</code>, run the loop again, and repeat the last two steps.</li>
 <li>Set <code>walk_cost &lt;- 250</code> again when you have finished.</li>
@@ -356,7 +343,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyB5b3VyIFIgaGVyZSJ9
 </script>
 </div>
 <div class="callout callout-style-default callout-tip no-icon callout-titled" title="Hint">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -365,9 +352,9 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyB5b3VyIFIgaGVyZSJ9
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><code>result$limit[which.max(result$mean)]</code>, and the same with <code>low5</code>.</p>
+<p><code>result[result$mean == max(result$mean), ]</code> shows the row with the best average; the same with <code>low5</code>.</p>
 </div>
 </div>
 </div>
@@ -384,7 +371,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyB5b3VyIFIgaGVyZSJ9
 </script>
 </div>
 <div class="callout callout-style-default callout-tip no-icon callout-titled" title="Hint">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -393,7 +380,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyB5b3VyIFIgaGVyZSJ9
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>with <code>L &lt;- 100:200</code>, <code>1 - pbinom(100, L, show)</code> is the chance of a walk for every limit in <code>L</code> at once; keep the limits where it is at most the ratio, then take the largest with <code>max()</code>.</p>
 </div>

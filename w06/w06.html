@@ -121,7 +121,7 @@ html{scroll-padding-top:64px}
   <li><a href="#r-6.3-the-standard-error-and-a-probability-1" id="toc-r-6.3-the-standard-error-and-a-probability-1" class="nav-link" data-scroll-target="#r-6.3-the-standard-error-and-a-probability-1">R 6.3 · The standard error and a probability</a></li>
   <li><a href="#r-6.4-the-central-limit-theorem" id="toc-r-6.4-the-central-limit-theorem" class="nav-link" data-scroll-target="#r-6.4-the-central-limit-theorem">R 6.4 · The central limit theorem</a></li>
   <li><a href="#r-6.5-your-tier-1" id="toc-r-6.5-your-tier-1" class="nav-link" data-scroll-target="#r-6.5-your-tier-1">R 6.5 · Your tier</a></li>
-  <li><a href="#r-6.6-bigger-is-not-better-if-biased-1" id="toc-r-6.6-bigger-is-not-better-if-biased-1" class="nav-link" data-scroll-target="#r-6.6-bigger-is-not-better-if-biased-1">R 6.6 · Bigger is not better if biased</a></li>
+  <li><a href="#r-6.6-august-or-a-random-100-1" id="toc-r-6.6-august-or-a-random-100-1" class="nav-link" data-scroll-target="#r-6.6-august-or-a-random-100-1">R 6.6 · August or a random 100?</a></li>
   <li><a href="#check-your-ai-assistant-5-min" id="toc-check-your-ai-assistant-5-min" class="nav-link" data-scroll-target="#check-your-ai-assistant-5-min">Check your AI assistant (5 min)</a></li>
   <li><a href="#commands-to-know" id="toc-commands-to-know" class="nav-link" data-scroll-target="#commands-to-know">Commands to know</a></li>
   </ul>
@@ -390,7 +390,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoic2V0LnNlZWQoNilcbnJ1bnMg
 </div>
 </div>
 <div class="tier-challenge">
-<p><strong>Challenge.</strong> The tank game, after class: another rival numbers its bookings 1 to <span class="math inline">\(N\)</span> = 2,000 and you see 5 of them. The code below tries rule 1, the largest number seen. Add rule 2 (twice the average, minus 1) and rule 3 (the largest plus a gap: the largest × 6/5, minus 1) inside the same loop, each in its own empty vector. Which rules are unbiased, and which has the smallest spread? Then try 10 numbers seen.</p>
+<p><strong>Challenge.</strong> The tank game, after class: another rival numbers its bookings 1 to <span class="math inline">\(N\)</span> = 2,000 and you see 5 of them. The code below tries rule 1, the largest number seen. Add rule 2 (twice the average, minus 1) and a rule of your own (e.g.&nbsp;your team’s rule from the class game) inside the same loop, each in its own empty vector. Which rules are unbiased, and which has the smallest spread? Then try 10 numbers seen.</p>
 <div>
 <div id="webr-13" class="exercise-cell">
 
@@ -411,7 +411,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDYuNSDCtyBZb3VyIHRp
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>make <code>rule_twice &lt;- numeric(runs)</code> and <code>rule_gap &lt;- numeric(runs)</code> before the loop, and fill <code>rule_twice[i]</code> and <code>rule_gap[i]</code> inside it. For 10 numbers, change <code>5</code> to <code>10</code> and <code>6 / 5</code> to <code>11 / 10</code>.</p>
+<p>make <code>rule_twice &lt;- numeric(runs)</code> and <code>rule_mine &lt;- numeric(runs)</code> before the loop, and fill <code>rule_twice[i]</code> and <code>rule_mine[i]</code> inside it. For 10 numbers, change <code>5</code> to <code>10</code>.</p>
 </div>
 </div>
 </div>
@@ -431,8 +431,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDYuNSDCtyBZb3VyIHRp
 <p>In class · block 5 · the decision, and simulate to check</p>
 </div>
 </section>
-<section id="r-6.6-bigger-is-not-better-if-biased-1" class="level2">
-<h2 class="anchored" data-anchor-id="r-6.6-bigger-is-not-better-if-biased-1">R 6.6 · Bigger is not better if biased</h2>
+<section id="r-6.6-august-or-a-random-100-1" class="level2">
+<h2 class="anchored" data-anchor-id="r-6.6-august-or-a-random-100-1">R 6.6 · August or a random 100?</h2>
 <p><em>With the class</em></p>
 <p><strong>Run it in class.</strong> Predict the result first; then your own output is the check. Your lecturer shows what it means.</p>
 <div>
@@ -440,7 +440,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDYuNSDCtyBZb3VyIHRp
 
 </div>
 <script type="webr-15-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDYuNiDCtyBCaWdnZXIgaXMgbm90IGJldHRlciBpZiBiaWFzZWRcbiMgUnVuIFIgNi4xIGZpcnN0LiBBIGh1Z2Ugc2FtcGxlIGZyb20gb25lXG4jIG1vbnRoIG9ubHksIGFnYWluc3Qgc21hbGwgcmFuZG9tIHNhbXBsZXMuXG5hdWcgPC0gaG90ZWxzJGFkcltob3RlbHMkYXJyaXZhbF9kYXRlX21vbnRoID09IFwiQXVndXN0XCJdXG4jIE5FVzogbGVuZ3RoKCkgY291bnRzIHRoZSB2YWx1ZXM6IGEgaHVnZSBzYW1wbGUgLi4uXG5jYXQoXCJBdWd1c3QgYm9va2luZ3MgKGEgaHVnZSBzYW1wbGUpOlwiLCBsZW5ndGgoYXVnKSwgXCJcXG5cIilcbiMgLi4uIGJ1dCBpdHMgYXZlcmFnZSBpcyBmYXIgZnJvbSB0aGUgcG9wdWxhdGlvbiBtZWFuXG5jYXQoXCJ0aGVpciBhdmVyYWdlIHJhdGU6XCIsIG1lYW4oYXVnKSwgXCJcXG5cIilcbmNhdChcInRoZSBwb3B1bGF0aW9uIG1lYW46XCIsIG11LCBcIlxcblwiKVxuc2V0LnNlZWQoNilcbnJ1bnMgPC0gMTAwMDBcbm0xMDAgPC0gbnVtZXJpYyhydW5zKVxuZm9yIChpIGluIDE6cnVucykge1xuICAjIGEgcmFuZG9tIHNhbXBsZSBvZiBqdXN0IDEwMFxuICBtMTAwW2ldIDwtIG1lYW4oc2FtcGxlKGhvdGVscyRhZHIsIDEwMCkpXG59XG4jIE5FVzogcXVhbnRpbGUoeCwgYygwLjAyNSwgMC45NzUpKSBjdXRzIG9mZiB0aGUgbG93ZXN0XG4jIGFuZCBoaWdoZXN0IDIuNSU6IHRoZSBtaWRkbGUgOTUlIGxpZXMgYmV0d2VlblxuY2F0KFwiOTUlIG9mIHJhbmRvbSBzYW1wbGVzIGxhbmQgYmV0d2VlbiB0aGVzZSB0d28gdmFsdWVzOlxcblwiKVxucHJpbnQocXVhbnRpbGUobTEwMCwgYygwLjAyNSwgMC45NzUpKSkifQ==
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDYuNiDCtyBBdWd1c3Qgb3IgYSByYW5kb20gMTAwP1xuIyBSdW4gUiA2LjEgZmlyc3QuIEEgaHVnZSBzYW1wbGUgZnJvbSBvbmVcbiMgbW9udGggb25seSwgYWdhaW5zdCBzbWFsbCByYW5kb20gc2FtcGxlcy5cbmF1ZyA8LSBob3RlbHMkYWRyW2hvdGVscyRhcnJpdmFsX2RhdGVfbW9udGggPT0gXCJBdWd1c3RcIl1cbiMgTkVXOiBsZW5ndGgoKSBjb3VudHMgdGhlIHZhbHVlczogYSBodWdlIHNhbXBsZSAuLi5cbmNhdChcIkF1Z3VzdCBib29raW5ncyAoYSBodWdlIHNhbXBsZSk6XCIsIGxlbmd0aChhdWcpLCBcIlxcblwiKVxuIyAuLi4gYnV0IGl0cyBhdmVyYWdlIGlzIGZhciBmcm9tIHRoZSBwb3B1bGF0aW9uIG1lYW5cbmNhdChcInRoZWlyIGF2ZXJhZ2UgcmF0ZTpcIiwgbWVhbihhdWcpLCBcIlxcblwiKVxuY2F0KFwidGhlIHBvcHVsYXRpb24gbWVhbjpcIiwgbXUsIFwiXFxuXCIpXG5zZXQuc2VlZCg2KVxucnVucyA8LSAxMDAwMFxubTEwMCA8LSBudW1lcmljKHJ1bnMpXG5mb3IgKGkgaW4gMTpydW5zKSB7XG4gICMgYSByYW5kb20gc2FtcGxlIG9mIGp1c3QgMTAwXG4gIG0xMDBbaV0gPC0gbWVhbihzYW1wbGUoaG90ZWxzJGFkciwgMTAwKSlcbn1cbiMgTkVXOiBxdWFudGlsZSh4LCBjKDAuMDI1LCAwLjk3NSkpIGN1dHMgb2ZmIHRoZSBsb3dlc3RcbiMgYW5kIGhpZ2hlc3QgMi41JTogdGhlIG1pZGRsZSA5NSUgbGllcyBiZXR3ZWVuXG5jYXQoXCI5NSUgb2YgcmFuZG9tIHNhbXBsZXMgbGFuZCBiZXR3ZWVuIHRoZXNlIHR3byB2YWx1ZXM6XFxuXCIpXG5wcmludChxdWFudGlsZShtMTAwLCBjKDAuMDI1LCAwLjk3NSkpKSJ9
 </script>
 </div>
 </section>
