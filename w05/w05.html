@@ -117,8 +117,8 @@ html{scroll-padding-top:64px}
   <ul class="collapse">
   <li><a href="#how-to-use-this-lab" id="toc-how-to-use-this-lab" class="nav-link active" data-scroll-target="#how-to-use-this-lab">How to use this lab</a></li>
   <li><a href="#r-5.1-load-the-data-covariance-and-correlation-1" id="toc-r-5.1-load-the-data-covariance-and-correlation-1" class="nav-link" data-scroll-target="#r-5.1-load-the-data-covariance-and-correlation-1">R 5.1 · Load the data; covariance and correlation</a></li>
-  <li><a href="#r-5.2-the-rates-behind-the-correlation" id="toc-r-5.2-the-rates-behind-the-correlation" class="nav-link" data-scroll-target="#r-5.2-the-rates-behind-the-correlation">R 5.2 · The rates behind the correlation</a></li>
-  <li><a href="#r-5.3-a-joint-distribution-and-its-covariance" id="toc-r-5.3-a-joint-distribution-and-its-covariance" class="nav-link" data-scroll-target="#r-5.3-a-joint-distribution-and-its-covariance">R 5.3 · A joint distribution and its covariance</a></li>
+  <li><a href="#r-5.2-the-rates-behind-the-correlation-1" id="toc-r-5.2-the-rates-behind-the-correlation-1" class="nav-link" data-scroll-target="#r-5.2-the-rates-behind-the-correlation-1">R 5.2 · The rates behind the correlation</a></li>
+  <li><a href="#r-5.3-a-joint-distribution-and-its-covariance-1" id="toc-r-5.3-a-joint-distribution-and-its-covariance-1" class="nav-link" data-scroll-target="#r-5.3-a-joint-distribution-and-its-covariance-1">R 5.3 · A joint distribution and its covariance</a></li>
   <li><a href="#r-5.4-plot-it-first-1" id="toc-r-5.4-plot-it-first-1" class="nav-link" data-scroll-target="#r-5.4-plot-it-first-1">R 5.4 · Plot it first</a></li>
   <li><a href="#r-5.5-your-tier-1" id="toc-r-5.5-your-tier-1" class="nav-link" data-scroll-target="#r-5.5-your-tier-1">R 5.5 · Your tier</a></li>
   <li><a href="#r-5.6-could-a-correlation-be-chance-1" id="toc-r-5.6-could-a-correlation-be-chance-1" class="nav-link" data-scroll-target="#r-5.6-could-a-correlation-be-chance-1">R 5.6 · Could a correlation be chance?</a></li>
@@ -192,7 +192,7 @@ eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBS
 
 </div>
 <script type="webr-3-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuMSDCtyBMb2FkIHRoZSBkYXRhOyBjb3ZhcmlhbmNlIGFuZCBjb3JyZWxhdGlvblxuIyBEbyBsZWFkIHRpbWUgKGRheXMgYm9va2VkIGFoZWFkKSBhbmQgY2FuY2VsbGluZyBtb3ZlIHRvZ2V0aGVyP1xuIyBORVc6IGNvdigpIGlzIHRoZSBjb3ZhcmlhbmNlOiBwb3NpdGl2ZSwgc29cbiMgdGhleSB0ZW5kIHRvIG1vdmUgdG9nZXRoZXIgKHVuaXRzOiBkYXlzIHggMC8xKVxuY2F0KFwiY292YXJpYW5jZSwgbGVhZCB0aW1lIGFuZCBjYW5jZWxsaW5nOlwiLFxuICAgIGNvdihob3RlbHMkbGVhZF90aW1lLCBob3RlbHMkaXNfY2FuY2VsZWQpLCBcIlxcblwiKVxuIyBORVc6IGNvcigpIGlzIHRoZSBjb3JyZWxhdGlvbjogdGhlIHNhbWVcbiMgaWRlYSwgd2l0aCBubyB1bml0cywgYmV0d2VlbiAtMSBhbmQgMVxuY2F0KFwiY29ycmVsYXRpb24sIGxlYWQgdGltZSBhbmQgY2FuY2VsbGluZzpcIixcbiAgICBjb3IoaG90ZWxzJGxlYWRfdGltZSwgaG90ZWxzJGlzX2NhbmNlbGVkKSwgXCJcXG5cIikifQ==
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuMSDCtyBMb2FkIHRoZSBkYXRhOyBjb3ZhcmlhbmNlIGFuZCBjb3JyZWxhdGlvblxuIyBEbyBsZWFkIHRpbWUgKGRheXMgYm9va2VkIGFoZWFkKSBhbmQgY2FuY2VsbGluZyBtb3ZlIHRvZ2V0aGVyP1xuIyBORVc6IGNvdigpIGlzIHRoZSBjb3ZhcmlhbmNlOiBwb3NpdGl2ZSwgc29cbiMgdGhleSB0ZW5kIHRvIG1vdmUgdG9nZXRoZXIgKHVuaXRzOiBkYXlzIHggMC8xKVxuY2F0KFwiY292YXJpYW5jZSwgbGVhZCB0aW1lIGFuZCBjYW5jZWxsaW5nOlwiLFxuICAgIHJvdW5kKGNvdihob3RlbHMkbGVhZF90aW1lLCBob3RlbHMkaXNfY2FuY2VsZWQpLCAyKSwgXCJcXG5cIilcbiMgTkVXOiBjb3IoKSBpcyB0aGUgY29ycmVsYXRpb246IHRoZSBzYW1lXG4jIGlkZWEsIHdpdGggbm8gdW5pdHMsIGJldHdlZW4gLTEgYW5kIDFcbmNhdChcImNvcnJlbGF0aW9uLCBsZWFkIHRpbWUgYW5kIGNhbmNlbGxpbmc6XCIsXG4gICAgcm91bmQoY29yKGhvdGVscyRsZWFkX3RpbWUsIGhvdGVscyRpc19jYW5jZWxlZCksIDMpLCBcIlxcblwiKSJ9
 </script>
 </div>
 <div class="callout callout-style-default callout-note no-icon callout-titled" title="You should see">
@@ -205,19 +205,19 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuMSDCtyBMb2FkIHRo
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The covariance is positive but its size means little (its units are days × 0/1). The correlation puts it on a scale from −1 to 1: last week’s closing question answered.</p>
+<p>The covariance is positive but its size means little (its units are days × 0/1). The correlation puts it on a scale from −1 to 1: last week’s bridge question answered.</p>
 </div>
 </div>
 </section>
-<section id="r-5.2-the-rates-behind-the-correlation" class="level2">
-<h2 class="anchored" data-anchor-id="r-5.2-the-rates-behind-the-correlation">R 5.2 · The rates behind the correlation</h2>
+<section id="r-5.2-the-rates-behind-the-correlation-1" class="level2">
+<h2 class="anchored" data-anchor-id="r-5.2-the-rates-behind-the-correlation-1">R 5.2 · The rates behind the correlation</h2>
 <p><em>With your lecturer</em></p>
 <div>
 <div id="webr-4" class="exercise-cell">
 
 </div>
 <script type="webr-4-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuMiDCtyBUaGUgcmF0ZXMgYmVoaW5kIHRoZSBjb3JyZWxhdGlvblxuIyBUaGUgc2hhcmUgY2FuY2VsbGVkIGluIHRocmVlIGxlYWQtdGltZSBiYW5kczpcbiMgYm9va2VkIHVwIHRvIDMwIGRheXMgYWhlYWQsIDMxIHRvIDE4MCBkYXlzLCBvdmVyIDE4MCBkYXlzLlxuY2F0KFwic2hhcmUgY2FuY2VsbGVkLCAwLTMwIGRheXMgYWhlYWQ6XCIsXG4gICAgbWVhbihob3RlbHMkaXNfY2FuY2VsZWRbaG90ZWxzJGxlYWRfdGltZSA8PSAzMF0pLCBcIlxcblwiKVxuY2F0KFwic2hhcmUgY2FuY2VsbGVkLCAzMS0xODAgZGF5cyBhaGVhZDpcIixcbiAgICBtZWFuKGhvdGVscyRpc19jYW5jZWxlZFtob3RlbHMkbGVhZF90aW1lID49IDMxICZcbiAgICBob3RlbHMkbGVhZF90aW1lIDw9IDE4MF0pLCBcIlxcblwiKVxuY2F0KFwic2hhcmUgY2FuY2VsbGVkLCBvdmVyIDE4MCBkYXlzIGFoZWFkOlwiLFxuICAgIG1lYW4oaG90ZWxzJGlzX2NhbmNlbGVkW2hvdGVscyRsZWFkX3RpbWUgPiAxODBdKSwgXCJcXG5cIikifQ==
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuMiDCtyBUaGUgcmF0ZXMgYmVoaW5kIHRoZSBjb3JyZWxhdGlvblxuIyBUaGUgc2hhcmUgY2FuY2VsbGVkIGluIHRocmVlIGxlYWQtdGltZSBiYW5kczpcbiMgYm9va2VkIHVwIHRvIDMwIGRheXMgYWhlYWQsIDMxIHRvIDE4MCBkYXlzLCBvdmVyIDE4MCBkYXlzLlxuY2F0KFwic2hhcmUgY2FuY2VsbGVkLCAwLTMwIGRheXMgYWhlYWQ6XCIsXG4gICAgcm91bmQobWVhbihob3RlbHMkaXNfY2FuY2VsZWRbaG90ZWxzJGxlYWRfdGltZSA8PSAzMF0pLCAzKSxcbiAgICBcIlxcblwiKVxuY2F0KFwic2hhcmUgY2FuY2VsbGVkLCAzMS0xODAgZGF5cyBhaGVhZDpcIixcbiAgICByb3VuZChtZWFuKGhvdGVscyRpc19jYW5jZWxlZFtob3RlbHMkbGVhZF90aW1lID49IDMxICZcbiAgICBob3RlbHMkbGVhZF90aW1lIDw9IDE4MF0pLCAzKSwgXCJcXG5cIilcbmNhdChcInNoYXJlIGNhbmNlbGxlZCwgb3ZlciAxODAgZGF5cyBhaGVhZDpcIixcbiAgICByb3VuZChtZWFuKGhvdGVscyRpc19jYW5jZWxlZFtob3RlbHMkbGVhZF90aW1lID4gMTgwXSksIDMpLFxuICAgIFwiXFxuXCIpIn0=
 </script>
 </div>
 <div class="callout callout-style-default callout-note no-icon callout-titled" title="You should see">
@@ -234,8 +234,8 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuMiDCtyBUaGUgcmF0
 </div>
 </div>
 </section>
-<section id="r-5.3-a-joint-distribution-and-its-covariance" class="level2">
-<h2 class="anchored" data-anchor-id="r-5.3-a-joint-distribution-and-its-covariance">R 5.3 · A joint distribution and its covariance</h2>
+<section id="r-5.3-a-joint-distribution-and-its-covariance-1" class="level2">
+<h2 class="anchored" data-anchor-id="r-5.3-a-joint-distribution-and-its-covariance-1">R 5.3 · A joint distribution and its covariance</h2>
 <p><em>With your lecturer</em></p>
 <div>
 <div id="webr-5" class="exercise-cell">
@@ -250,7 +250,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuMyDCtyBBIGpvaW50
 
 </div>
 <script type="webr-6-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuMyDCtyBBIGpvaW50IGRpc3RyaWJ1dGlvbiBhbmQgaXRzIGNvdmFyaWFuY2VcbiMgUnVuIHRoZSBjYXJkIGFib3ZlIGZpcnN0LiBEbyByZXF1ZXN0cyBhbmQgY2FuY2VsbGluZ1xuIyBtb3ZlIHRvZ2V0aGVyPyBOZWdhdGl2ZTogbW9yZSByZXF1ZXN0cywgZmV3ZXIgY2FuY2VsbGF0aW9ucy5cbmNhdChcImNvdmFyaWFuY2UsIHJlcXVlc3RzIGFuZCBjYW5jZWxsaW5nOlwiLFxuICAgIGNvdihyZXEsIGhvdGVscyRpc19jYW5jZWxlZCksIFwiXFxuXCIpXG5jYXQoXCJjb3JyZWxhdGlvbiwgcmVxdWVzdHMgYW5kIGNhbmNlbGxpbmc6XCIsXG4gICAgY29yKHJlcSwgaG90ZWxzJGlzX2NhbmNlbGVkKSwgXCJcXG5cIikifQ==
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuMyDCtyBBIGpvaW50IGRpc3RyaWJ1dGlvbiBhbmQgaXRzIGNvdmFyaWFuY2VcbiMgUnVuIHRoZSBjYXJkIGFib3ZlIGZpcnN0LiBEbyByZXF1ZXN0cyBhbmQgY2FuY2VsbGluZ1xuIyBtb3ZlIHRvZ2V0aGVyPyBOZWdhdGl2ZTogbW9yZSByZXF1ZXN0cywgZmV3ZXIgY2FuY2VsbGF0aW9ucy5cbmNhdChcImNvdmFyaWFuY2UsIHJlcXVlc3RzIGFuZCBjYW5jZWxsaW5nOlwiLFxuICAgIHJvdW5kKGNvdihyZXEsIGhvdGVscyRpc19jYW5jZWxlZCksIDMpLCBcIlxcblwiKVxuY2F0KFwiY29ycmVsYXRpb24sIHJlcXVlc3RzIGFuZCBjYW5jZWxsaW5nOlwiLFxuICAgIHJvdW5kKGNvcihyZXEsIGhvdGVscyRpc19jYW5jZWxlZCksIDMpLCBcIlxcblwiKSJ9
 </script>
 </div>
 <div class="callout callout-style-default callout-note no-icon callout-titled" title="You should see">
@@ -278,7 +278,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuMyDCtyBBIGpvaW50
 
 </div>
 <script type="webr-7-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuNCDCtyBQbG90IGl0IGZpcnN0XG4jIERvIGJvb2tpbmdzIGZvciBtb3JlIGd1ZXN0cyBwYXkgaGlnaGVyIHJvb20gcmF0ZXM/XG4jIGd1ZXN0cyBpbiB0aGUgcm9vbTogYWR1bHRzIHBsdXMgY2hpbGRyZW5cbmd1ZXN0cyA8LSBob3RlbHMkYWR1bHRzICsgaG90ZWxzJGNoaWxkcmVuXG5jYXQoXCJjb3JyZWxhdGlvbiwgZ3Vlc3RzIGFuZCByb29tIHJhdGU6XCIsXG4gICAgY29yKGd1ZXN0cywgaG90ZWxzJGFkciksIFwiXFxuXCIpXG4jIE5FVzogcGxvdCh4LCB5KSBkcmF3cyBvbmUgcG9pbnQgcGVyIHBhaXI6XG4jIGd1ZXN0cyBhY3Jvc3MsIHJvb20gcmF0ZSB1cFxucGxvdChndWVzdHMsIGhvdGVscyRhZHIsIHhsYWIgPSBcIkd1ZXN0cyBpbiB0aGUgcm9vbVwiLFxuICAgICB5bGFiID0gXCJSb29tIHJhdGUgKGV1cm9zKVwiKSJ9
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuNCDCtyBQbG90IGl0IGZpcnN0XG4jIERvIGJvb2tpbmdzIGZvciBtb3JlIGd1ZXN0cyBwYXkgaGlnaGVyIHJvb20gcmF0ZXM/XG4jIGd1ZXN0cyBpbiB0aGUgcm9vbTogYWR1bHRzIHBsdXMgY2hpbGRyZW5cbmd1ZXN0cyA8LSBob3RlbHMkYWR1bHRzICsgaG90ZWxzJGNoaWxkcmVuXG5jYXQoXCJjb3JyZWxhdGlvbiwgZ3Vlc3RzIGFuZCByb29tIHJhdGU6XCIsXG4gICAgcm91bmQoY29yKGd1ZXN0cywgaG90ZWxzJGFkciksIDMpLCBcIlxcblwiKVxuIyBORVc6IHBsb3QoeCwgeSkgZHJhd3Mgb25lIHBvaW50IHBlciBwYWlyOlxuIyBndWVzdHMgYWNyb3NzLCByb29tIHJhdGUgdXBcbnBsb3QoZ3Vlc3RzLCBob3RlbHMkYWRyLCB4bGFiID0gXCJHdWVzdHMgaW4gdGhlIHJvb21cIixcbiAgICAgeWxhYiA9IFwiUm9vbSByYXRlIChldXJvcylcIikifQ==
 </script>
 </div>
 <div class="callout callout-style-default callout-note no-icon callout-titled" title="You should see">
@@ -347,7 +347,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicmVzb3J0IDwtIGhvdGVsc1to
 
 </div>
 <script type="webr-9-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiY2F0KFwiUChjYW5jZWxsZWQpOlwiLCBtZWFuKGhvdGVscyRpc19jYW5jZWxlZCksIFwiXFxuXCIpXG4jIHlvdXIgbGluZXMgZnJvbSBoZXJlOiB0aGUgdHdvIGNvbmRpdGlvbmFscyJ9
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiY2F0KFwiUChjYW5jZWxsZWQpOlwiLCByb3VuZChtZWFuKGhvdGVscyRpc19jYW5jZWxlZCksIDMpLCBcIlxcblwiKVxuIyB5b3VyIGxpbmVzIGZyb20gaGVyZTogdGhlIHR3byBjb25kaXRpb25hbHMifQ==
 </script>
 </div>
 <div class="callout callout-style-default callout-tip no-icon callout-titled" title="Hint">
@@ -374,7 +374,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiY2F0KFwiUChjYW5jZWxsZWQp
 
 </div>
 <script type="webr-10-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuNSDCtyBZb3VyIHRpZXI6IENoYWxsZW5nZSAoc3RhcnRpbmcgY29kZSlcbiMgSXMgdGhlIGxpbmsgYmV0d2VlbiBsZWFkIHRpbWUgYW5kIGNhbmNlbGxpbmdcbiMgdGhlIHNhbWUgaW5zaWRlIHR3byBtYXJrZXQgc2VnbWVudHM/XG4jIFRSVUUgZm9yIGdyb3VwIGJvb2tpbmdzXG5ncm91cHMgPC0gaG90ZWxzJG1hcmtldF9zZWdtZW50ID09IFwiR3JvdXBzXCJcbmNhdChcInIsIEdyb3VwcyBvbmx5OlwiLFxuICAgIGNvcihob3RlbHMkbGVhZF90aW1lW2dyb3Vwc10sIGhvdGVscyRpc19jYW5jZWxlZFtncm91cHNdKSwgXCJcXG5cIilcbiMgVFJVRSBmb3IgYm9va2luZ3MgbWFkZSB0aHJvdWdoIGFuIG9ubGluZSB0cmF2ZWwgYWdlbnRcbm9ubGluZSA8LSBob3RlbHMkbWFya2V0X3NlZ21lbnQgPT0gXCJPbmxpbmUgVEFcIlxuY2F0KFwiciwgT25saW5lIFRBIG9ubHk6XCIsXG4gICAgY29yKGhvdGVscyRsZWFkX3RpbWVbb25saW5lXSwgaG90ZWxzJGlzX2NhbmNlbGVkW29ubGluZV0pLCBcIlxcblwiKSJ9
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuNSDCtyBZb3VyIHRpZXI6IENoYWxsZW5nZSAoc3RhcnRpbmcgY29kZSlcbiMgSXMgdGhlIGxpbmsgYmV0d2VlbiBsZWFkIHRpbWUgYW5kIGNhbmNlbGxpbmdcbiMgdGhlIHNhbWUgaW5zaWRlIHR3byBtYXJrZXQgc2VnbWVudHM/XG4jIFRSVUUgZm9yIGdyb3VwIGJvb2tpbmdzXG5ncm91cHMgPC0gaG90ZWxzJG1hcmtldF9zZWdtZW50ID09IFwiR3JvdXBzXCJcbmNhdChcInIsIEdyb3VwcyBvbmx5OlwiLFxuICAgIHJvdW5kKGNvcihob3RlbHMkbGVhZF90aW1lW2dyb3Vwc10sIGhvdGVscyRpc19jYW5jZWxlZFtncm91cHNdKSxcbiAgICAzKSwgXCJcXG5cIilcbiMgVFJVRSBmb3IgYm9va2luZ3MgbWFkZSB0aHJvdWdoIGFuIG9ubGluZSB0cmF2ZWwgYWdlbnRcbm9ubGluZSA8LSBob3RlbHMkbWFya2V0X3NlZ21lbnQgPT0gXCJPbmxpbmUgVEFcIlxuY2F0KFwiciwgT25saW5lIFRBIG9ubHk6XCIsXG4gICAgcm91bmQoY29yKGhvdGVscyRsZWFkX3RpbWVbb25saW5lXSwgaG90ZWxzJGlzX2NhbmNlbGVkW29ubGluZV0pLFxuICAgIDMpLCBcIlxcblwiKSJ9
 </script>
 </div>
 <div class="callout callout-style-default callout-tip no-icon callout-titled" title="Hint">
@@ -407,7 +407,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuNSDCtyBZb3VyIHRp
 
 </div>
 <script type="webr-11-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuNiDCtyBDb3VsZCBhIGNvcnJlbGF0aW9uIGJlIGNoYW5jZT9cbiMgSG93IGJpZyBjYW4gYSBjb3JyZWxhdGlvbiBiZSBieSBwdXJlIGNoYW5jZSxcbiMgd2l0aCBvbmx5IDIwIHBhaXJzIGFuZCBOTyByZWFsIGxpbms/XG5zZXQuc2VlZCg4KVxucnVucyA8LSAxMDAwMFxuIyBhbiBlbXB0eSB2ZWN0b3I6IG9uZSBjb3JyZWxhdGlvbiBwZXIgcnVuXG5yMjAgPC0gbnVtZXJpYyhydW5zKVxuZm9yIChpIGluIDE6cnVucykge1xuICAjIE5FVzogcm5vcm0oMjApIG1ha2VzIDIwIHJhbmRvbSBudW1iZXJzXG4gICMgZnJvbSBhIG5vcm1hbCBkaXN0cmlidXRpb24gKG1lYW4gMCwgU0QgMSlcbiAgeCA8LSBybm9ybSgyMClcbiAgIyAyMCBtb3JlLCB1bnJlbGF0ZWQgdG8geFxuICB5IDwtIHJub3JtKDIwKVxuICByMjBbaV0gPC0gY29yKHgsIHkpXG59XG4jIE5FVzogYWJzKCkgZHJvcHMgdGhlIHNpZ246IHxyfCBhYm92ZSAwLjI5IGVpdGhlciB3YXlcbmNhdChcImhvdyBvZnRlbiBjaGFuY2UgYWxvbmUgZ2l2ZXMgfHJ8IGFib3ZlIDAuMjk6XCIsXG4gICAgbWVhbihhYnMocjIwKSA+IDAuMjkpLCBcIlxcblwiKVxuaGlzdChyMjAsIGJyZWFrcyA9IDQwLCBjb2wgPSBcIiNEOURDRUJcIiwgYm9yZGVyID0gXCJ3aGl0ZVwiLCBtYWluID0gXCJcIixcbiAgICB4bGFiID0gXCJyIGZyb20gMjAgdW5yZWxhdGVkIHBhaXJzXCIpIn0=
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDUuNiDCtyBDb3VsZCBhIGNvcnJlbGF0aW9uIGJlIGNoYW5jZT9cbiMgSG93IGJpZyBjYW4gYSBjb3JyZWxhdGlvbiBiZSBieSBwdXJlIGNoYW5jZSxcbiMgd2l0aCBvbmx5IDIwIHBhaXJzIGFuZCBOTyByZWFsIGxpbms/XG5zZXQuc2VlZCg4KVxucnVucyA8LSAxMDAwMFxuIyBhbiBlbXB0eSB2ZWN0b3I6IG9uZSBjb3JyZWxhdGlvbiBwZXIgcnVuXG5yMjAgPC0gbnVtZXJpYyhydW5zKVxuZm9yIChpIGluIDE6cnVucykge1xuICAjIE5FVzogcm5vcm0oMjApIG1ha2VzIDIwIHJhbmRvbSBudW1iZXJzXG4gICMgZnJvbSBhIG5vcm1hbCBkaXN0cmlidXRpb24gKG1lYW4gMCwgU0QgMSlcbiAgeCA8LSBybm9ybSgyMClcbiAgIyAyMCBtb3JlLCB1bnJlbGF0ZWQgdG8geFxuICB5IDwtIHJub3JtKDIwKVxuICByMjBbaV0gPC0gY29yKHgsIHkpXG59XG4jIE5FVzogYWJzKCkgZHJvcHMgdGhlIHNpZ246IHxyfCBhYm92ZSAwLjI5IGVpdGhlciB3YXlcbmNhdChcInNoYXJlIHdoZXJlIGNoYW5jZSBhbG9uZSBnaXZlcyB8cnwgPiAwLjI5OlwiLFxuICAgIHJvdW5kKG1lYW4oYWJzKHIyMCkgPiAwLjI5KSwgMyksIFwiXFxuXCIpXG5oaXN0KHIyMCwgYnJlYWtzID0gNDAsIGNvbCA9IFwiI0Q5RENFQlwiLCBib3JkZXIgPSBcIndoaXRlXCIsIG1haW4gPSBcIlwiLFxuICAgIHhsYWIgPSBcInIgZnJvbSAyMCB1bnJlbGF0ZWQgcGFpcnNcIikifQ==
 </script>
 </div>
 </section>
