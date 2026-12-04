@@ -37,7 +37,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="w09_files/libs/quarto-html/quarto-syntax-highlighting-de1f7492be9a7b7a1d3349041b5eca64.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="w09_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="w09_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="w09_files/libs/bootstrap/bootstrap-c785d6be96b5c7a74162c5a71766c1e7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="w09_files/libs/bootstrap/bootstrap-57e7f6a9d6aca7075529e5383295ac83.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="w09_files/libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="w09_files/libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <style>
@@ -69,6 +69,7 @@ p code, li code, td code { font-size: .92em; }
 body,.reveal,.reveal h1,.reveal h2,.reveal h3,.reveal h4,h1,h2,h3,h4,h5,h6,table,input,button,select,textarea{font-family:"Source Sans 3", "Helvetica Neue", Arial, sans-serif}
 code,pre,kbd,samp,.sourceCode,.cell-output,.reveal pre,.reveal code,.cm-editor,.cm-content{font-family:"Source Code Pro", Menlo, Consolas, "Courier New", monospace}
 :root{--r-main-font:"Source Sans 3", "Helvetica Neue", Arial, sans-serif;--r-heading-font:"Source Sans 3", "Helvetica Neue", Arial, sans-serif;--r-code-font:"Source Code Pro", Menlo, Consolas, "Courier New", monospace;--bs-body-font-family:"Source Sans 3", "Helvetica Neue", Arial, sans-serif;--bs-font-sans-serif:"Source Sans 3", "Helvetica Neue", Arial, sans-serif;--bs-font-monospace:"Source Code Pro", Menlo, Consolas, "Courier New", monospace}
+html,body,.reveal{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0}
 </style>
 <script type="module" src="w09_files/libs/quarto-ojs/quarto-ojs-runtime.js"></script>
 <link href="w09_files/libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
@@ -286,6 +287,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDkuMyDCtyBNb3JlIGRh
 </div>
 <div class="callout-body-container callout-body">
 <p>With 200 each, the gap is clearly real; the hand calculation gives the same <span class="math inline">\(t\)</span> as <code>t.test()</code>. With all bookings, a gap of about one euro a night is “highly significant” and practically trivial.</p>
+<p><strong>Reading a number such as <code>9.77e-05</code>:</strong> R writes very small numbers in scientific notation. <code>e-05</code> means “times 10 to the power −5”, so <code>9.77e-05</code> is 9.77 × 10⁻⁵ = 0.0000977, far below 0.001.</p>
 </div>
 </div>
 <div class="phase">
@@ -445,7 +447,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDkuNyDCtyBBbiBBL0Ig
 
 </div>
 <script type="webr-14-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDkuNyDCtyBBbiBBL0IgdGVzdCwgYW5kIG1hbnkgdGVzdHMgYXQgb25jZVxuIyBZb3VyIGxlY3R1cmVyIHJ1bnMgdGhpcyBvbmUuIFJlcGVhdCBSIDkuNSdzIDIwIHVzZWxlc3NcbiMgdGVzdHMgMTAsMDAwIHRpbWVzOiBob3cgb2Z0ZW4gaXMgdGhlcmUgYXQgbGVhc3Qgb25lXG4jIGZhbHNlIFwiZGlzY292ZXJ5XCI/IFdoZW4gbm90aGluZyB3b3JrcywgYSBwLXZhbHVlIGlzXG4jIGVxdWFsbHkgbGlrZWx5IHRvIGJlIGFueXdoZXJlIGZyb20gMCB0byAxLCBzbyBlYWNoIHJ1blxuIyBkcmF3cyBpdHMgMjAgcC12YWx1ZXMgaW4gb25lIGxpbmUuXG5zZXQuc2VlZCg5KVxucnVucyA8LSAxMDAwMFxuIyBhbiBlbXB0eSB2ZWN0b3I6IDEgaWYgdGhlIHJ1biBoYWQgYSBmYWxzZSBhbGFybSwgZWxzZSAwXG5yZXN1bHRzIDwtIG51bWVyaWMocnVucylcbmZvciAoaSBpbiAxOnJ1bnMpIHtcbiAgIyBORVc6IHJ1bmlmKDIwKSBkcmF3cyAyMCByYW5kb20gbnVtYmVycyBiZXR3ZWVuIDAgYW5kIDFcbiAgcF92YWx1ZXMgPC0gcnVuaWYoMjApXG4gICMgYW55KCkgaXMgVFJVRSBpZiBhdCBsZWFzdCBvbmUgcC12YWx1ZSBpcyBiZWxvdyAwLjA1XG4gIHJlc3VsdHNbaV0gPC0gYW55KHBfdmFsdWVzIDwgMC4wNSlcbn1cbmNhdChcInNoYXJlIG9mIHJ1bnMgd2l0aCBhIGZhbHNlICdkaXNjb3ZlcnknOlwiLFxuICAgIHJvdW5kKG1lYW4ocmVzdWx0cyksIDMpLCBcIlxcblwiKVxuY2F0KFwidGhlIHRoZW9yeSwgMSAtIDAuOTVeMjA6XCIsIHJvdW5kKDEgLSAwLjk1XjIwLCAzKSwgXCJcXG5cIikifQ==
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBSIDkuNyDCtyBBbiBBL0IgdGVzdCwgYW5kIG1hbnkgdGVzdHMgYXQgb25jZVxuIyBZb3VyIGxlY3R1cmVyIHJ1bnMgdGhpcyBvbmUuIFJlcGVhdCBSIDkuNSdzIDIwIHVzZWxlc3NcbiMgdGVzdHMgMTAsMDAwIHRpbWVzOiBob3cgb2Z0ZW4gaXMgdGhlcmUgYXQgbGVhc3Qgb25lXG4jIGZhbHNlIFwiZGlzY292ZXJ5XCI/IFdoZW4gbm90aGluZyB3b3JrcywgYSBwLXZhbHVlIGlzXG4jIGVxdWFsbHkgbGlrZWx5IHRvIGJlIGFueXdoZXJlIGZyb20gMCB0byAxLCBzbyBlYWNoIHJ1blxuIyBkcmF3cyBpdHMgMjAgcC12YWx1ZXMgaW4gb25lIGxpbmUuXG5zZXQuc2VlZCg5KVxucnVucyA8LSAxMDAwMFxuIyBhbiBlbXB0eSB2ZWN0b3I6IDEgaWYgdGhlIHJ1biBoYWQgYSBmYWxzZSBhbGFybSwgZWxzZSAwXG5yZXN1bHRzIDwtIG51bWVyaWMocnVucylcbmZvciAoaSBpbiAxOnJ1bnMpIHtcbiAgIyBORVc6IHJ1bmlmKDIwKSBkcmF3cyAyMCByYW5kb20gbnVtYmVycyBiZXR3ZWVuIDAgYW5kIDFcbiAgcF92YWx1ZXMgPC0gcnVuaWYoMjApXG4gICMgYW55KCkgaXMgVFJVRSBpZiBhdCBsZWFzdCBvbmUgcC12YWx1ZSBpcyBiZWxvdyAwLjA1XG4gIHJlc3VsdHNbaV0gPC0gYW55KHBfdmFsdWVzIDwgMC4wNSlcbn1cbmNhdChcInNoYXJlIG9mIHJ1bnMgd2l0aCBhIGZhbHNlICdkaXNjb3ZlcnknOlwiLFxuICAgIHJvdW5kKG1lYW4ocmVzdWx0cyksIDMpLCBcIlxcblwiKSJ9
 </script>
 </div>
 </section>
