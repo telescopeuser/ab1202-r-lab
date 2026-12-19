@@ -65,6 +65,10 @@ tr.click{cursor:pointer} tr.click:hover{background:var(--sel)}
 .scroll{flex:1;min-height:0;overflow:auto}
 .empty{color:var(--muted);padding:12px}
 input[type=file]{display:none}
+/* keyboard (register C12 item 4, Sam 19 Dec 2026): a skip link, shown when it has the focus */
+.skip{position:absolute;left:8px;top:-60px;z-index:3000;background:#fff;color:#181C62;border:2px solid #C8102E;border-radius:8px;padding:6px 12px;font-weight:600;text-decoration:none}
+.skip:focus{top:8px}
+#script:focus-visible,#cmd:focus-visible{box-shadow:inset 0 0 0 2px var(--teal)}
 @media (max-width: 900px){
   main{display:flex;flex-direction:column}
   #editorPane{height:42vh;flex:none} #consolePane{height:42vh;flex:none} #sidePane{height:70vh;flex:none}
@@ -86,6 +90,7 @@ html,body,.reveal{font-variant-ligatures:none;font-feature-settings:"liga" 0,"cl
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header>
   
   <strong>AB1202 quiz · R console</strong>
@@ -94,7 +99,7 @@ html,body,.reveal{font-variant-ligatures:none;font-feature-settings:"liga" 0,"cl
   <span class="spacer"></span>
   <button id="restart" title="Stop a long run and start a fresh R session (your script stays)">Restart R</button>
 </header>
-<main>
+<main id="main" tabindex="-1">
   <section id="editorPane" aria-label="Script">
     <div class="bar">
       <span class="title">Script</span>
@@ -104,10 +109,11 @@ html,body,.reveal{font-variant-ligatures:none;font-feature-settings:"liga" 0,"cl
       <button id="saveBtn" title="Save the script as an .R file">Save</button>
       <input type="file" id="openFile" accept=".R,.r,.txt"></span>
       <span class="hint">Ctrl+Enter (Mac: Cmd+Enter) runs a line · add Shift to run all</span>
+      <span class="hint" id="tabHint">Tab indents; press Esc then Tab to move on</span>
     </div>
     <div class="editwrap">
       <pre id="gutter" class="mono" aria-hidden="true">1</pre>
-      <textarea id="script" class="mono" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="R script"></textarea>
+      <textarea id="script" class="mono" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="R script" aria-describedby="tabHint"></textarea>
     </div>
   </section>
   <section id="consolePane" aria-label="Console">
@@ -263,13 +269,20 @@ function runLine() {
   if (ed.selectionEnd <= ed.selectionStart) { ed.selectionStart = ed.selectionEnd = next; }
   if (code.trim()) run(code);
 }
+// Tab indents in the script; Esc then Tab leaves it (keyboard users are never trapped; C12 item 4, Sam 19 Dec 2026):
+// after Esc the next Tab (or Shift+Tab) moves the focus as usual; any other key, or leaving the script, ends that
+let tabOut = false;
 ed.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { tabOut = true; return; }
+  if (e.key === "Tab" && tabOut) { tabOut = false; return; }          // the browser moves the focus
+  if (!["Shift", "Control", "Alt", "Meta"].includes(e.key)) tabOut = false;
   if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); e.shiftKey ? run(ed.value) : runLine(); }
   else if (e.key === "Tab" && !e.shiftKey) {
     e.preventDefault(); const s = ed.selectionStart;
     ed.setRangeText("  ", s, ed.selectionEnd, "end"); ed.dispatchEvent(new Event("input"));
   }
 });
+ed.addEventListener("blur", () => { tabOut = false; });
 $("runLine").onclick = runLine;
 $("runAll").onclick = () => run(ed.value);
 if (MODE === "work") {
