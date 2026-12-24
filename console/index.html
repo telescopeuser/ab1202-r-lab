@@ -6,29 +6,29 @@
 <title>R console</title>
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/icon-192.png">
-<meta name="theme-color" content="#181C62">
+<meta name="theme-color" content="#6F52C8">
 <style>
 /* R console: script, console, plots, environment, files. Base R only (webR). */
-:root{--navy:#181C62;--red:#C8102E;--teal:#0F7C80;--gold:#B7862B;--bg:#ffffff;--fg:#1d1d1f;--muted:#5c5f73;--line:#d9dceb;--pane:#f6f7fb;--code:#ffffff;--echo:#181C62;--err:#C8102E;--warn:#9a6a10;--sel:#e7e9f6;--c-comment:#5c5f73;--c-string:#0b6b4f;--c-number:#8a4b00;--c-keyword:#8e1a9c;--c-function:#1d4fc4;--active:#f3f4fb;--ring:#181C62}
+:root{--main:#6F52C8;--teal:#0F7C80;--gold:#B7862B;--bg:#ffffff;--fg:#1d1d1f;--muted:#5c5f73;--line:#d9dceb;--pane:#f6f7fb;--code:#ffffff;--echo:#181C62;--err:#C8102E;--warn:#9a6a10;--sel:#e7e9f6;--c-comment:#5c5f73;--c-string:#0b6b4f;--c-number:#8a4b00;--c-keyword:#8e1a9c;--c-function:#1d4fc4;--active:#f3f4fb;--ring:#181C62}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12142e;--fg:#eef0ff;--muted:#aeb3d6;--line:#2c3060;--pane:#1b1e44;--code:#15183a;--echo:#9fb0ff;--err:#ff7a8a;--warn:#f0c060;--sel:#262a5c;--c-comment:#aeb3d6;--c-string:#7fe0b8;--c-number:#f5b971;--c-keyword:#f0a0ff;--c-function:#9fc0ff;--active:#1d2149;--ring:#9fb0ff}}
 :root[data-theme="dark"]{--bg:#12142e;--fg:#eef0ff;--muted:#aeb3d6;--line:#2c3060;--pane:#1b1e44;--code:#15183a;--echo:#9fb0ff;--err:#ff7a8a;--warn:#f0c060;--sel:#262a5c;--c-comment:#aeb3d6;--c-string:#7fe0b8;--c-number:#f5b971;--c-keyword:#f0a0ff;--c-function:#9fc0ff;--active:#1d2149;--ring:#9fb0ff}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 "Source Sans 3",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column}
-header{background:var(--navy);color:#fff;padding:8px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{background:var(--main);color:#fff;padding:8px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 header strong{font-size:1.05rem}
 header a{color:#fff}
 header a.homebtn{background:#C8102E;border-radius:8px;padding:5px 12px;text-decoration:none;font-weight:600;font-size:.9rem}
-#status{font-size:.85rem;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#dfe2ff}
+#status{font-size:.85rem;padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.2);color:#fff}
 #status.busy{background:var(--gold);color:#1d1d1f}
 #status.ready{background:var(--teal);color:#fff}
 .spacer{flex:1}
-.note{font-size:.85rem;color:#cfd3f5}
+.note{font-size:.85rem;color:#f1eeff}
 button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--pane);color:var(--fg);border-radius:6px;padding:4px 10px;cursor:pointer;white-space:nowrap}
-button:hover{border-color:var(--red)}
-button.primary{background:var(--red);border-color:var(--red);color:#fff}
+button:hover{border-color:var(--main)}
+button.primary{background:var(--main);border-color:var(--main);color:#fff}
 button:disabled{opacity:.5;cursor:default}
-header button{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+header button{background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.3);color:#fff}
 main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px}
 section{display:flex;flex-direction:column;min-height:0;border:1px solid var(--line);border-radius:8px;background:var(--pane);overflow:hidden}
 #editorPane{grid-column:1;grid-row:1}
@@ -157,7 +157,7 @@ html,body,.reveal{font-variant-ligatures:none;font-feature-settings:"liga" 0,"cl
       <div class="scroll" id="envList"><div class="empty">Nothing yet.</div></div>
     </div>
     <div class="tabpanel work-only" id="tab-files">
-      <div class="bar"><button id="uploadBtn">Upload</button><input type="file" id="uploadFile" multiple><span class="hint">Files R can read, e.g. <code>read.csv("hotels.csv")</code>. They are lost when R restarts or you close this page: <b>Download</b> what you want to keep.</span></div>
+      <div class="bar"><button id="uploadBtn">Upload</button><input type="file" id="uploadFile" multiple><span class="hint">Files R can read, e.g. <code>read.csv("my-data.csv")</code>. They are lost when R restarts or you close this page: <b>Download</b> what you want to keep.</span></div>
       <div class="scroll" id="fileList"><div class="empty">…</div></div>
     </div>
   </section>
@@ -269,7 +269,7 @@ local({
   options(device = function(...) grDevices::pdf(file = NULL))             # R's spare chart device writes no Rplots.pdf
   grDevices::graphics.off(); unlink(c("Rplots.pdf", "default.profraw"))    # webR's own working files, not the student's
   e$View <- function(x, title) { print(utils::head(x, 20)); invisible(x) }
-  e$install.packages <- function(...) message("AB1202 uses only the commands that come with R: no packages are needed or installed here.")
+  e$install.packages <- function(...) message("This console has the commands that come with R. Packages are not installed here; use RStudio on your computer for them.")
   invisible()
 }, envir = new.env(parent = baseenv()))
 </script>
@@ -386,7 +386,7 @@ window.RLab = (() => {
 <script type="module">
 const MODE = "work";            // "work" or "quiz"
 const STORE = "ab1202-rlab-script"; // work mode only: the script is kept in this browser
-const START = "# R console: base R. Put the cursor on a line and press Ctrl+Enter (Mac: Cmd+Enter).\nhotels <- read.csv(\"hotels.csv\")\ndim(hotels)\nhist(hotels$adr, breaks = 40, main = \"\", xlab = \"Room rate (euros a night)\")\n";
+const START = "# R console: base R. Put the cursor on a line and press Ctrl+Enter (Mac: Cmd+Enter).\ncups <- c(Mon = 12, Tue = 18, Wed = 15)\ncups\nmean(cups)\nbarplot(cups, ylab = \"Cups sold\", col = \"#181C62\")\n";
 const $ = (id) => document.getElementById(id);
 if (MODE === "quiz") document.querySelectorAll(".work-only").forEach((el) => el.remove());
 
